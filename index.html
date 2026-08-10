@@ -45,6 +45,7 @@
   header.nav nav{display:flex; align-items:center; gap:28px;}
   header.nav nav a{color:#e7ebf3; font-size:14.5px; font-weight:500; letter-spacing:.2px; transition:color .15s;}
   header.nav nav a:hover{color:var(--gold);}
+  header.nav nav a.active{color:var(--gold); font-weight:700;}
   header.nav .cta{background:var(--gold); color:var(--navy-dark); padding:9px 18px; border-radius:24px; font-weight:700; font-size:14px; white-space:nowrap; transition:transform .15s, box-shadow .15s;}
   header.nav .cta:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(240,169,59,.35);}
   .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
@@ -651,6 +652,22 @@
     revealEls.forEach(el => revealObserver.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('header.nav nav a[href^="#"]'));
+  const navSections = navLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && navSections.length) {
+    const setActive = (id) => {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+    };
+    const navSectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    navSections.forEach(sec => navSectionObserver.observe(sec));
   }
 </script>
 
