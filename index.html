@@ -51,7 +51,8 @@
   /* HERO */
   .hero{background:linear-gradient(135deg,var(--navy) 0%, var(--navy-dark) 100%); color:#fff; padding:88px 0 96px; position:relative; overflow:hidden;}
   .hero::after{content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(240,169,59,.16) 0%, transparent 70%);}
-  .hero .wrap{position:relative;}
+  .hero .wrap{position:relative; z-index:1; display:flex; align-items:center; gap:56px; flex-wrap:wrap;}
+  .hero-copy{flex:1 1 480px;}
   .hero .kicker{color:var(--gold); font-size:13px; letter-spacing:3px; text-transform:uppercase; font-weight:700; margin-bottom:16px;}
   .hero h1{font-size:44px; font-weight:800; line-height:1.15; max-width:680px; margin-bottom:18px;}
   .hero h1 span{color:var(--gold);}
@@ -60,7 +61,27 @@
   .btn-primary{background:var(--gold); color:var(--navy-dark); padding:14px 28px; border-radius:8px; font-weight:700; font-size:15.5px; display:inline-block; transition:transform .15s;}
   .btn-primary:hover{transform:translateY(-2px);}
   .btn-ghost{border:1.5px solid rgba(255,255,255,.35); color:#fff; padding:13px 26px; border-radius:8px; font-weight:600; font-size:15.5px; display:inline-block;}
-  @media (max-width:720px){ .hero h1{font-size:32px;} .hero{padding:64px 0 72px;} }
+
+  /* HERO VISUAL (mockup) */
+  .hero-visual{flex:1 1 320px; max-width:380px; min-height:400px; position:relative; margin-left:auto;}
+  .mock-card{position:absolute; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:18px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 24px 48px rgba(0,0,0,.3);}
+  .mock-phone{width:280px; padding:18px 16px 20px; top:6px; left:24px; animation:mockFloat 6s ease-in-out infinite;}
+  .mock-phone-head{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#e7ebf3; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,.12);}
+  .mock-phone-head .dot{width:8px; height:8px; border-radius:50%; background:#25D366; flex-shrink:0;}
+  .mock-chat{display:flex; flex-direction:column; gap:8px;}
+  .bub{font-size:12.5px; line-height:1.4; padding:9px 12px; border-radius:12px; max-width:87%;}
+  .bub.in{background:rgba(255,255,255,.1); color:#e7ebf3; align-self:flex-start; border-bottom-left-radius:4px;}
+  .bub.out{background:rgba(240,169,59,.16); border:1px solid rgba(240,169,59,.3); color:#fdf3e2; align-self:flex-end; border-bottom-right-radius:4px;}
+  .mock-stat{width:206px; padding:16px 18px; display:flex; align-items:center; gap:12px; bottom:8px; right:-14px; animation:mockFloat 6s ease-in-out infinite; animation-delay:.5s;}
+  .mock-stat-ic{width:38px; height:38px; border-radius:10px; background:rgba(240,169,59,.14); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .mock-stat-ic svg{width:20px; height:20px;}
+  .mock-stat-n{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--gold); font-weight:700;}
+  .mock-stat-v{font-size:13px; color:#e7ebf3; margin-top:2px;}
+  @keyframes mockFloat{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+  @media (prefers-reduced-motion:reduce){ .mock-phone,.mock-stat{animation:none;} }
+
+  @media (max-width:900px){ .hero-visual{margin:32px auto 0; max-width:340px;} }
+  @media (max-width:720px){ .hero h1{font-size:32px;} .hero{padding:64px 0 72px;} .hero .wrap{flex-direction:column;} .hero-visual{min-height:360px;} }
 
   /* INTRO STRIP */
   .intro{background:var(--bg); padding:40px 0;}
@@ -235,12 +256,32 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="kicker">Soluciones Empresariales Digitales · Costa Rica</div>
-    <h1>Recupere horas de trabajo y sepa <span>cuánto gana de verdad</span> — sin contratar a nadie más</h1>
-    <p class="lead">Automatizamos su agenda por WhatsApp y le damos control real de sus costos e inventario — implementado y soportado de principio a fin, no un dashboard genérico que usted arma solo.</p>
-    <div class="btns">
-      <a class="btn-primary" href="https://wa.me/50660645222?text=Hola%2C%20quiero%20saber%20mas%20sobre%20AMDigital%20Solutions." target="_blank" rel="noopener">Hablar por WhatsApp</a>
-      <a class="btn-ghost" href="#servicios">Ver servicios</a>
+    <div class="hero-copy">
+      <div class="kicker">Soluciones Empresariales Digitales · Costa Rica</div>
+      <h1>Recupere horas de trabajo y sepa <span>cuánto gana de verdad</span> — sin contratar a nadie más</h1>
+      <p class="lead">Automatizamos su agenda por WhatsApp y le damos control real de sus costos e inventario — implementado y soportado de principio a fin, no un dashboard genérico que usted arma solo.</p>
+      <div class="btns">
+        <a class="btn-primary" href="https://wa.me/50660645222?text=Hola%2C%20quiero%20saber%20mas%20sobre%20AMDigital%20Solutions." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+        <a class="btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-card mock-phone">
+        <div class="mock-phone-head"><span class="dot"></span><span>ContestaTi</span></div>
+        <div class="mock-chat">
+          <div class="bub in">Hola, ¿tienen espacio para el sábado?</div>
+          <div class="bub out">Sí, tengo 2:00pm y 4:00pm libres ✅</div>
+          <div class="bub in">Perfecto, resérvenme las 4:00pm</div>
+          <div class="bub out">Listo, cita confirmada 👍</div>
+        </div>
+      </div>
+      <div class="mock-card mock-stat">
+        <div class="mock-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F0A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+        <div>
+          <div class="mock-stat-n">Margen real</div>
+          <div class="mock-stat-v">calculado al instante</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
