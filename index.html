@@ -22,11 +22,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#16264A; --navy-dark:#0b1526; --gold:#F0A93B; --ink:#101828; --muted:#5b6472; --bg:#f7f8fa;
+    --navy:#16264A; --navy-dark:#0b1526; --gold:#F0A93B; --ink:#101828; --muted:#5b6472; --bg:#eef1f7;
     --font-heading:'Sora','Roboto',Arial,sans-serif;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:'Roboto',Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.55;}
+  body{font-family:'Roboto',Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55;}
   a{color:inherit; text-decoration:none;}
   img{max-width:100%; display:block;}
   .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -103,6 +103,7 @@
   .section-head{text-align:center; max-width:640px; margin:0 auto 52px;}
   .section-head .eyebrow{color:var(--gold); font-weight:700; font-size:12.5px; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:10px;}
   .section-head h2{font-size:32px; font-weight:800; color:var(--navy);}
+  .section-sub{margin-top:14px; font-size:16px; color:var(--muted); line-height:1.6;}
   .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
   @media (max-width:1000px){ .cards{grid-template-columns:1fr 1fr;} }
   @media (max-width:640px){ .cards{grid-template-columns:1fr;} }
@@ -128,6 +129,17 @@
   .price-split .amt{font-size:19px; font-weight:800; color:var(--navy); white-space:nowrap;}
   .card-cta{display:block; text-align:center; margin-top:14px; padding:11px; border-radius:8px; border:1.5px solid var(--navy); color:var(--navy); font-weight:700; font-size:14px; transition:background .15s, color .15s;}
   .card-cta:hover{background:var(--navy); color:#fff;}
+
+  /* CASE BLOCK (Mc Carthy proof) */
+  .case-block{display:flex; align-items:center; gap:44px; flex-wrap:wrap; background:#fff; border:1px solid #e4e7ec; border-radius:20px; padding:32px; margin-top:28px; box-shadow:0 2px 10px rgba(16,24,40,.04); transition:transform .2s, box-shadow .2s;}
+  .case-block:hover{transform:translateY(-3px); box-shadow:0 16px 32px rgba(16,24,40,.08);}
+  .case-shot{flex:1 1 380px; min-width:280px;}
+  .case-shot .shot-frame{background:#1b2740; border-radius:12px; overflow:hidden;}
+  .case-shot img{width:100%; display:block;}
+  .case-copy{flex:1 1 340px; min-width:260px;}
+  .case-copy h3{font-size:23px; font-weight:800; color:var(--navy); margin-bottom:12px;}
+  .case-copy p{color:var(--muted); font-size:15.5px; margin-bottom:16px;}
+  .case-link{display:inline-block; color:var(--navy); font-weight:700; font-size:14.5px; border-bottom:1.5px solid var(--gold); padding-bottom:2px;}
 
   /* PLANS */
   section.plans{background:var(--bg); padding:88px 0;}
@@ -170,7 +182,7 @@
   .step p{font-size:14.5px; color:var(--muted);}
 
   /* TRUST STRIP */
-  .trust{background:#fff; padding:0 0 88px;}
+  .trust{padding:0 0 88px;}
   .trust-inner{display:flex; align-items:center; gap:28px; border:1px solid #e4e7ec; border-radius:18px; padding:32px 36px; flex-wrap:wrap; box-shadow:0 2px 8px rgba(16,24,40,.03);}
   .trust-inner .avatar{width:64px; height:64px; border-radius:50%; background:var(--navy); color:var(--gold); font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0; letter-spacing:.5px;}
   .trust-inner .txt{flex:1; min-width:260px;}
@@ -178,9 +190,10 @@
   .trust-inner .txt p{color:var(--muted); font-size:14.5px; margin-top:4px;}
 
   /* WHY US */
-  .why{background:#fff; padding:0 0 88px;}
+  .why{padding:0 0 88px;}
   .why-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
-  .why-card{display:flex; gap:16px; padding:6px 0;}
+  .why-card{display:flex; gap:16px; padding:22px 24px; background:#fff; border:1px solid #e4e7ec; border-radius:14px; box-shadow:0 2px 8px rgba(16,24,40,.03); transition:transform .2s, box-shadow .2s;}
+  .why-card:hover{transform:translateY(-3px); box-shadow:0 12px 24px rgba(16,24,40,.07);}
   .why-card .ic{width:44px; height:44px; border-radius:10px; background:var(--bg); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .why-card .ic svg{width:22px; height:22px; stroke:var(--gold);}
   .why-card h4{font-size:16.5px; font-weight:700; color:var(--navy); margin-bottom:5px;}
@@ -276,28 +289,28 @@
   <div class="wrap">
     <div class="hero-copy">
       <div class="kicker">Soluciones Empresariales Digitales · Costa Rica</div>
-      <h1>Recupere horas de trabajo y sepa <span>cuánto gana de verdad</span> — sin contratar a nadie más</h1>
-      <p class="lead">Automatizamos su agenda por WhatsApp y le damos control real de sus costos e inventario — implementado y soportado de principio a fin, no un dashboard genérico que usted arma solo.</p>
+      <h1>Cuénteme qué se le complica el negocio — <span>yo le digo qué se lo resuelve</span></h1>
+      <p class="lead">Le hago preguntas concretas sobre cómo trabaja hoy — agenda, costos, presencia en línea — y de ahí salimos con lo que realmente le hace falta, con la automatización necesaria por detrás. Nada de elegir de un catálogo a ciegas.</p>
       <div class="btns">
-        <a class="btn-primary" href="https://wa.me/50660645222?text=Hola%2C%20quiero%20saber%20mas%20sobre%20AMDigital%20Solutions." target="_blank" rel="noopener">Hablar por WhatsApp</a>
-        <a class="btn-ghost" href="#servicios">Ver servicios</a>
+        <a class="btn-primary" href="https://wa.me/50660645222?text=Hola%2C%20quiero%20contarle%20qu%C3%A9%20se%20me%20complica%20en%20el%20negocio." target="_blank" rel="noopener">Contarle qué se me complica</a>
+        <a class="btn-ghost" href="#servicios">Ver qué suelo armar</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="mock-card mock-phone">
-        <div class="mock-phone-head"><span class="dot"></span><span>ContestaTi</span></div>
+        <div class="mock-phone-head"><span class="dot"></span><span>AMDigital</span></div>
         <div class="mock-chat">
-          <div class="bub in">Hola, ¿tienen espacio para el sábado?</div>
-          <div class="bub out">Sí, tengo 2:00pm y 4:00pm libres ✅</div>
-          <div class="bub in">Perfecto, resérvenme las 4:00pm</div>
-          <div class="bub out">Listo, cita confirmada 👍</div>
+          <div class="bub in">Se me complica llevar la agenda y no sé si estoy ganando bien</div>
+          <div class="bub out">Cuénteme un poco más — ¿cuántas citas maneja al día?</div>
+          <div class="bub in">Como 15, casi todas por WhatsApp</div>
+          <div class="bub out">Con eso ya sé por dónde empezar 👍</div>
         </div>
       </div>
       <div class="mock-card mock-stat">
-        <div class="mock-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F0A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
+        <div class="mock-stat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F0A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
         <div>
-          <div class="mock-stat-n">Margen real</div>
-          <div class="mock-stat-v">calculado al instante</div>
+          <div class="mock-stat-n">Primer paso</div>
+          <div class="mock-stat-v">conversación por WhatsApp, sin costo</div>
         </div>
       </div>
     </div>
@@ -313,8 +326,9 @@
 <section class="services" id="servicios">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Nuestros servicios</div>
-      <h2>Tres soluciones, un mismo objetivo</h2>
+      <div class="eyebrow">Lo que suelo terminar armando</div>
+      <h2>Ejemplos de resultado, no un catálogo para elegir a ciegas</h2>
+      <p class="section-sub">Estos son los resultados más comunes después de conversar sobre su negocio. Según lo que encontremos, puede ser uno solo, una combinación, o algo hecho a la medida.</p>
     </div>
 
     <div class="cards">
@@ -366,6 +380,22 @@
           <div class="row"><div class="lbl">Membresía<small>mensual, según nivel</small></div><div class="amt">₡10.000 – ₡25.000</div></div>
         </div>
         <a class="card-cta" href="https://wa.me/50660645222?text=Hola%2C%20quiero%20saber%20mas%20sobre%20un%20sitio%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Preguntar por Sitio web</a>
+      </div>
+    </div>
+
+    <div class="case-block reveal">
+      <div class="case-shot">
+        <div class="shot-frame">
+          <div class="shot-bar"><span></span><span></span><span></span></div>
+          <img src="mccarthy_case.jpg" alt="Sitio web de Transportes Mc Carthy, hecho a la medida para reservas de transporte a Tortuguero" loading="lazy">
+        </div>
+      </div>
+      <div class="case-copy">
+        <span class="tag">Prueba real — Sitio web</span>
+        <h3>Así se ve un Sitio web hecho a la medida</h3>
+        <p>Le construimos el sitio de reservas a Transportes Mc Carthy, una operación de transporte a Tortuguero — mismo criterio que aplicamos en cualquier Sitio web nivel Oro: reservas conectadas, simple de usar, sin relleno.</p>
+        <a class="case-link" href="https://transportesmccarthy.com" target="_blank" rel="noopener">Ver el sitio: transportesmccarthy.com ↗</a>
+        <a class="card-cta" style="margin-top:16px;" href="https://wa.me/50660645222?text=Hola%2C%20vi%20el%20caso%20de%20Transportes%20Mc%20Carthy%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero algo así para mi negocio</a>
       </div>
     </div>
 
